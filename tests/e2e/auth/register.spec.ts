@@ -110,7 +110,7 @@ test.describe('Registration & onboarding (P0)', () => {
     await registrationPage.backButton.click();
     await expect(registrationPage.onboardingHeading).toHaveText('Personal information');
     await expect(registrationPage.ageInput).toHaveValue('24');
-    const countryTrigger = registrationPage.page
+    const countryTrigger = page
       .locator('label.field-label')
       .filter({ hasText: 'Country' })
       .first()

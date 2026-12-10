@@ -74,7 +74,9 @@ export const test = base.extend<TestAuthFixtures, WorkerAuthFixtures>({
             await client.cleanupAccount(account);
           } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
-            console.warn(`[authFixture] best-effort cleanup failed: ${message}`);
+            console.warn(
+              `[authFixture] best-effort cleanup failed for ${account.email}: ${message}`
+            );
           }
         }
       } finally {

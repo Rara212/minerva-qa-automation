@@ -89,6 +89,8 @@ test.describe('Login & session (P0)', () => {
       await loginPage.login(payload, payload);
       await expect(page).toHaveURL(/\/login/);
     }
+    await page.waitForTimeout(1000);
+
     // Malformed payloads (no '@') are blocked by client-side email validation
     // before any login request is sent; nothing authenticates and no script runs.
     expect(loginPosts).toHaveLength(0);

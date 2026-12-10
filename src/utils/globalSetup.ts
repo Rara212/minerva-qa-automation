@@ -16,6 +16,16 @@ async function globalSetup(_config: FullConfig): Promise<void> {
         method: 'GET',
         signal: AbortSignal.timeout(10_000),
       });
+
+      if (response.ok) {
+        console.info(`Backend is awake and healthy (attempt ${attempt})`);
+        await ensureAccountPool();
+        return;
+      }
+
+      console.info(
+        `Backend responded with status ${response.status}; retrying in ${retryIntervalMs / 1000}s (attempt ${attempt}/${maxRetries})`
+      );
     } catch (error) {
       console.info(
         `Health check failed; retrying in ${retryIntervalMs / 1000}s (attempt ${attempt}/${maxRetries}):`,
